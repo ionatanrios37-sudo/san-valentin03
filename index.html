@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Dianey 💘</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: radial-gradient(circle, #ffd6e8, #ff9a9e);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+}
+
+#start {
+    font-size: 22px;
+    color: white;
+    background: #e63946;
+    padding: 15px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,.3);
+}
+
+#scene {
+    display: none;
+    text-align: center;
+}
+
+.heart-btn {
+    width: 160px;
+    height: 140px;
+    background: red;
+    position: relative;
+    transform: rotate(-45deg);
+    margin: auto;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.05); }
+    100% { transform: rotate(-45deg) scale(1); }
+}
+
+.heart-btn::before,
+.heart-btn::after {
+    content: "";
+    width: 160px;
+    height: 140px;
+    background: red;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heart-btn::before { top: -80px; left: 0; }
+.heart-btn::after { left: 80px; top: 0; }
+
+.heart-text {
+    position: absolute;
+    top: 45px;
+    left: 35px;
+    transform: rotate(45deg);
+    color: white;
+    font-family: 'Pacifico', cursive;
+    font-size: 45px;
+}
+
+#question {
+    display: none;
+    color: white;
+    font-size: 26px;
+    margin-top: 30px;
+}
+
+.signature {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #fff;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+/* Botón SI */
+.yes { 
+    background: #ff4d6d; 
+    color: white; 
+}
+
+/* Botón NO completamente quieto */
+.no { 
+    background: #ccc; 
+    position: static;
+}
+
+.fall {
+    position: absolute;
+    animation: fall 6s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: white;
+    animation: shoot 1.5s linear infinite;
+}
+
+@keyframes shoot {
+    from { transform: translate(-100px,-100px); opacity:1; }
+    to { transform: translate(300px,300px); opacity:0; }
+}
+
+.flowers {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 35px;
+}
+
+/* 💖 MENSAJE FINAL */
+#loveMessage {
+    display: none;
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Pacifico', cursive;
+    font-size: 30px;
+    color: #fff;
+    text-align: center;
+    padding: 25px 35px;
+    border-radius: 25px;
+    background: radial-gradient(circle, rgba(255,255,255,0.35), rgba(255,182,193,0.15));
+    box-shadow: 0 0 25px rgba(255,255,255,0.8);
+    animation: fadeIn 3s ease forwards, glow 2s infinite alternate, softShake 4s infinite;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, 20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 15px rgba(255,255,255,0.6); }
+    to { box-shadow: 0 0 30px rgba(255,255,255,1); }
+}
+
+@keyframes softShake {
+    0% { transform: translate(-50%, 0); }
+    25% { transform: translate(-49.5%, 1px); }
+    50% { transform: translate(-50.5%, -1px); }
+    75% { transform: translate(-49.5%, 1px); }
+    100% { transform: translate(-50%, 0); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">Presiona aquí 💘</div>
+
+<div id="scene">
+    <div class="heart-btn" onclick="showQuestion()">
+        <div class="heart-text">ID</div>
+    </div>
+
+    <div id="question">
+        Dianey, ¿quieres ser mi San Valentín? 💖
+        <div class="signature">
+            Con todo mi corazón,<br>
+            Ionatan 💕
+        </div>
+
+        <div class="buttons">
+            <button class="yes" onclick="yes()">Sí 💘</button>
+            <button class="no">No 🙈</button>
+        </div>
+    </div>
+</div>
+
+<div class="flowers" id="flowers">
+    🌻🌷🌹🌸🌺🌷🌻🌹🌸
+</div>
+
+<div id="loveMessage">
+    Dianey, te amo con todo mi alma, eres mi todo en este mundo de caos 💖
+</div>
+
+<audio id="music" autoplay loop>
+    <source src="https://dl.dropboxusercontent.com/scl/fi/1x6l4d9kygo-firestone.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.getElementById("start").onclick = () => {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("scene").style.display = "block";
+    document.getElementById("music").play();
+};
+
+function showQuestion() {
+    document.getElementById("question").style.display = "block";
+    rain("❤️");
+    rain("🕊️");
+}
+
+function rain(symbol) {
+    setInterval(() => {
+        let el = document.createElement("div");
+        el.className = "fall";
+        el.innerText = symbol;
+        el.style.left = Math.random() * window.innerWidth + "px";
+        el.style.fontSize = "24px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 6000);
+    }, 300);
+}
+
+function yes() {
+    document.getElementById("flowers").style.display = "block";
+    document.getElementById("loveMessage").style.display = "block";
+
+    for(let i=0;i<20;i++){
+        let s = document.createElement("div");
+        s.className = "star";
+        s.style.left = Math.random()*window.innerWidth+"px";
+        s.style.top = Math.random()*window.innerHeight+"px";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),1500);
+    }
+
+    rain("🌹");
+    rain("🌸");
+}
+</script>
+
+</body>
+</html>
